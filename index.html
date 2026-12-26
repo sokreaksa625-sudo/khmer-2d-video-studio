@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Khmer 2D Video Studio — Free Mobile Motion Maker</title>
+  <meta name="theme-color" content="#070d1b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Khmer:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070d1b;
+      --card: #0f172a;
+      --border: rgba(56, 189, 248, 0.25);
+      --accent: #38bdf8;
+      --accent2: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans Khmer", "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(250, 204, 21, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent);
+      object-fit: cover;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .install-btn {
+      display: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent2);
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--accent2);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: rgba(15, 23, 42, 0.90);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .btn-clear {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-clear:hover { background: rgba(244, 63, 94, 0.22); }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #0b1220;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .theme-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.12);
+      background: #0b1220;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-btn.active { border-color: var(--accent2); background: rgba(250, 204, 21, 0.12); }
+    .swatch { width: 28px; height: 10px; border-radius: 99px; }
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #0b1220;
+      border: 1px dashed rgba(255,255,255,0.2);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .file-row input { max-width: 185px; font-size: 12px; color: var(--muted); }
+    .tts-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tts-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tts-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .tts-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .tts-badge.online {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+    .tts-badge.offline {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+    .tts-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 13px;
+      padding: 10px 12px;
+    }
+    .btn-tts {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #041b2d;
+      font-size: 13px;
+      padding: 10px 12px;
+    }
+    .tts-player {
+      width: 100%;
+      height: 36px;
+      display: none;
+    }
+    .tts-meta {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .canvas-box {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: #050912;
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 540px;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+    .actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 10px;
+    }
+    .btn {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-play { background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.16); }
+    .btn-stop { background: #3f1d2b; color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .btn-export { background: linear-gradient(135deg, #22c55e, #10b981); color: #052e16; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #0b1220;
+      border: 1px solid rgba(255,255,255,0.10);
+      font-size: 13px;
+      color: #cbd5e1;
+      text-align: center;
+      min-height: 40px;
+    }
+    .prog-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.10);
+      overflow: hidden;
+      display: none;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #facc15, #22c55e);
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 0 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <img src="icon-192.png" alt="Logo" />
+        <div>
+          <h1>Khmer 2D Video Studio</h1>
+          <p>បង្កើតវីដេអូ 2D លើទូរស័ព្ទ · Free PWA ($0)</p>
+        </div>
+      </div>
+      <button id="installBtn" class="install-btn">📲 Install App</button>
+    </header>
+
+    <div class="workspace">
+      <section class="panel">
+        <div class="panel-top">
+          <span class="panel-title">✏ កែព័ត៌មានវីដេអូ</span>
+          <button type="button" id="clearAllBtn" class="btn-clear">🧹 សម្អាត / វីដេអូថ្មី</button>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="formatSel">ទំហំវីដេអូ (Format)</label>
+            <select id="formatSel">
+              <option value="9:16">9:16 (Reels / Shorts / TikTok)</option>
+              <option value="16:9">16:9 (YouTube Landscape)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="durSel">រយៈពេល (Duration)</label>
+            <select id="durSel">
+              <option value="6">6 វិនាទី (Fast Hook)</option>
+              <option value="8" selected>8 វិនាទី (Recommended)</option>
+              <option value="12">12 វិនាទី (Explainer)</option>
+              <option value="15">15 វិនាទី (Story Card)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>ពណ៌ Theme</label>
+          <div class="themes" id="themes">
+            <button type="button" class="theme-btn active" data-theme="cyber">
+              <span class="swatch" style="background:linear-gradient(90deg,#38bdf8,#facc15)"></span>Cyber
+            </button>
+            <button type="button" class="theme-btn" data-theme="emerald">
+              <span class="swatch" style="background:linear-gradient(90deg,#10b981,#facc15)"></span>Emerald
+            </button>
+            <button type="button" class="theme-btn" data-theme="warm">
+              <span class="swatch" style="background:linear-gradient(90deg,#f97316,#fde047)"></span>Warm
+            </button>
+            <button type="button" class="theme-btn" data-theme="gold">
+              <span class="swatch" style="background:linear-gradient(90deg,#eab308,#38bdf8)"></span>Gold
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="badgeInput">Badge / លេខភាគ</label>
+          <input id="badgeInput" type="text" value="EP. 29 · KHMER AI TIP" />
+        </div>
+
+        <div class="field">
+          <label for="headlineInput">ចំណងជើងធំ (Headline)</label>
+          <input id="headlineInput" type="text" value="បង្កើតវីដេអូ 2D ផ្ទាល់លើទូរស័ព្ទ!" />
+        </div>
+
+        <div class="field">
+          <label for="bulletsInput">ចំណុចសំខាន់ៗ (១ ជួរ = ១ Card)</label>
+          <textarea id="bulletsInput">វាយអក្សរខ្មែរ/អង់គ្លេស រួចរើសពណ៌
+ចុច Preview មើលចលនាផ្ទាល់
+ចុច Export Video ទាញយកភ្លាម!</textarea>
+        </div>
+
+        <div class="field">
+          <label for="ctaInput">Footer / CTA</label>
+          <input id="ctaInput" type="text" value="Follow: @khmeraicreatorstudio" />
+        </div>
+
+        <div class="file-row">
+          <span>🖼️ Logo / រូបភាព (ស្រេចចិត្ត)</span>
+          <input id="logoInput" type="file" accept="image/*" />
+        </div>
+
+        <div class="file-row">
+          <span>🎵 សំឡេង / ភ្លេង (.mp3/.wav)</span>
+          <input id="audioInput" type="file" accept="audio/*" />
+        </div>
+
+        <div class="tts-card" id="ttsCard">
+          <div class="tts-head">
+            <span class="tts-title">🎙 បង្កើតសំឡេង AI (VoxCPM2 · Free)</span>
+            <span class="tts-badge" id="ttsBadge">កំពុងពិនិត្យ...</span>
+          </div>
+          <select id="voiceSel" aria-label="Voice preset">
+            <option value="female" selected>សំឡេងស្រីកក់ក្ដៅ (Official Voice)</option>
+            <option value="news">សំឡេងប្រុសព័ត៌មាន (Backup Voice)</option>
+          </select>
+          <textarea id="ttsText" rows="3" placeholder="វាយអត្ថបទខ្មែរសម្រាប់អានសំឡេង ឬចុច «ទាញពីអត្ថបទខាងលើ»..."></textarea>
+          <div class="tts-actions">
+            <button type="button" id="pullTextBtn" class="btn btn-ghost">↻ ទាញពីអត្ថបទ</button>
+            <button type="button" id="genVoiceBtn" class="btn btn-tts">🎙 Gen Voice</button>
+          </div>
+          <audio id="ttsPlayer" class="tts-player" controls></audio>
+          <a id="ttsDownload" class="btn btn-ghost" style="display:none;text-decoration:none;justify-content:center;" download="khmer-ai-voice.wav">⬇ ទាញយក .wav (ស្ដាប់លើកុំព្យូទ័រ)</a>
+          <div class="tts-meta" id="ttsMeta">បើកតាម <code>start_studio.bat</code> ឬ <code>python server.py</code> ដើម្បីប្រើ VoxCPM2 នៅលើកុំព្យូទ័រ ($0 API)។</div>
+        </div>
+      </section>
+
+      <section class="panel preview-wrap">
+        <div class="canvas-box">
+          <canvas id="stage" width="720" height="1280"></canvas>
+        </div>
+
+        <div class="actions">
+          <button id="playBtn" class="btn btn-play">▶ Play</button>
+          <button id="stopBtn" class="btn btn-stop">⏹ Stop</button>
+          <button id="exportBtn" class="btn btn-export">⬇ Export Video</button>
+        </div>
+
+        <div class="prog-bar" id="progBar"><div class="prog-fill" id="progFill"></div></div>
+        <div class="status" id="statusBox">រួចរាល់ — កែអក្សររួចចុច <b>Play</b> ឬ <b>Export Video</b>!</div>
+      </section>
+    </div>
+
+    <footer>
+      Built free by <a href="https://t.me/khmeraicreatorstudio" target="_blank" rel="noopener">Khmer AI Creator Studio</a> · Add to Home Screen to use as a phone app!
+    </footer>
+  </div>
+
+  <script>
+    // PWA Install Prompt & Service Worker
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-flex';
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const THEMES = {
+      cyber:   { bg1: '#070d1b', bg2: '#0f2347', accent: '#38bdf8', accent2: '#facc15', card: 'rgba(15, 23, 42, 0.85)', text: '#f8fafc', sub: '#cbd5e1', grid: 'rgba(56,189,248,0.08)' },
+      emerald: { bg1: '#06130e', bg2: '#0d3222', accent: '#10b981', accent2: '#facc15', card: 'rgba(8, 30, 20, 0.88)', text: '#f8fafc', sub: '#d1fae5', grid: 'rgba(16,185,129,0.08)' },
+      warm:    { bg1: '#1a120d', bg2: '#331d14', accent: '#f97316', accent2: '#fde047', card: 'rgba(38, 22, 16, 0.86)', text: '#faf9f5', sub: '#fed7aa', grid: 'rgba(249,115,22,0.08)' },
+      gold:    { bg1: '#0c1020', bg2: '#241e0d', accent: '#eab308', accent2: '#38bdf8', card: 'rgba(22, 22, 34, 0.88)', text: '#fefce8', sub: '#e2e8f0', grid: 'rgba(234,179,8,0.08)' }
+    };
+
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const formatSel = document.getElementById('formatSel');
+    const durSel = document.getElementById('durSel');
+    const badgeInput = document.getElementById('badgeInput');
+    const headlineInput = document.getElementById('headlineInput');
+    const bulletsInput = document.getElementById('bulletsInput');
+    const ctaInput = document.getElementById('ctaInput');
+    const logoInput = document.getElementById('logoInput');
+    const audioInput = document.getElementById('audioInput');
+    const ttsBadge = document.getElementById('ttsBadge');
+    const voiceSel = document.getElementById('voiceSel');
+    const ttsText = document.getElementById('ttsText');
+    const pullTextBtn = document.getElementById('pullTextBtn');
+    const genVoiceBtn = document.getElementById('genVoiceBtn');
+    const ttsPlayer = document.getElementById('ttsPlayer');
+    const ttsDownload = document.getElementById('ttsDownload');
+    const ttsMeta = document.getElementById('ttsMeta');
+    const playBtn = document.getElementById('playBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const statusBox = document.getElementById('statusBox');
+    const progBar = document.getElementById('progBar');
+    const progFill = document.getElementById('progFill');
+
+    let currentTheme = 'cyber';
+    let logoImg = null;
+    let audioFileUrl = null;
+    let generatedAudioUrl = null;
+    let previewAudioEl = null;
+    let ttsAvailable = false;
+    let rafId = null;
+    let isRecording = false;
+    let animStart = 0;
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.dataset.theme;
+        drawFrame(2.2);
+      });
+    });
+
+    logoInput.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { logoImg = img; drawFrame(2.2); };
+      img.src = URL.createObjectURL(f);
+    });
+
+    audioInput.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) { audioFileUrl = null; return; }
+      if (generatedAudioUrl) { URL.revokeObjectURL(generatedAudioUrl); generatedAudioUrl = null; }
+      audioFileUrl = URL.createObjectURL(f);
+      ttsPlayer.src = audioFileUrl;
+      ttsPlayer.muted = false;
+      ttsPlayer.volume = 1.0;
+      ttsPlayer.style.display = 'block';
+      statusBox.textContent = '🎵 បានភ្ជាប់សំឡេង៖ ' + f.name;
+      ttsPlayer.onloadedmetadata = () => {
+        const d = ttsPlayer.duration;
+        if (Number.isFinite(d) && d > 0) {
+          applyAutoDuration(d);
+          const target = Math.max(4, Math.ceil(d + 0.6));
+          statusBox.textContent = `🎵 បានភ្ជាប់សំឡេង៖ ${f.name} (${d.toFixed(1)}s) — ប្ដូររយៈពេលទៅ ${target}s!`;
+        }
+      };
+    });
+
+    function buildScriptFromInputs() {
+      const parts = [];
+      const h = (headlineInput.value || '').trim();
+      if (h) parts.push(h);
+      const bs = (bulletsInput.value || '')
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .slice(0, 4);
+      parts.push(...bs);
+      return parts
+        .map(s => (/[!?.។៕]$/.test(s) ? s : s + '។'))
+        .join(' ')
+        .replace(/។+/g, '។')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    ttsText.value = buildScriptFromInputs();
+    pullTextBtn.addEventListener('click', () => {
+      ttsText.value = buildScriptFromInputs();
+      ttsMeta.textContent = '↻ បានទាញអត្ថបទពី Headline និងចំណុចសំខាន់ៗរួចរាល់!';
+    });
+
+    async function checkLocalTts() {
+      try {
+        const res = await fetch('/api/health', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const info = await res.json();
+        if (info.ok) {
+          ttsAvailable = true;
+          ttsBadge.textContent = '● Local VoxCPM2 រួចរាល់';
+          ttsBadge.className = 'tts-badge online';
+          ttsMeta.textContent = 'ប្រើម៉ូដែល ' + (info.engine || 'VoxCPM2') + ' លើម៉ាស៊ីននេះផ្ទាល់ (0 API cost)។';
+          genVoiceBtn.disabled = false;
+          return;
+        }
+      } catch (err) {
+        // Static hosting or plain http.server without server.py
+      }
+      const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+      ttsAvailable = false;
+      ttsBadge.textContent = isLocal ? '● មិនទាន់ភ្ជាប់ Local Server' : '● Upload សំឡេងផ្ទាល់';
+      ttsBadge.className = 'tts-badge offline';
+      ttsMeta.innerHTML = isLocal
+        ? 'សូមបើកតាម <b>start_studio.bat</b> ឬ <b>python server.py</b> ដើម្បីប្រើ Gen Voice (VoxCPM2)។'
+        : 'លើទូរស័ព្ទ/អនឡាញ សូម Upload <b>.mp3 / .wav</b> នៅប្រអប់ខាងលើ (AI Gen Voice ដំណើរការតែលើកុំព្យូទ័របង)។';
+      genVoiceBtn.disabled = true;
+    }
+    checkLocalTts();
+
+    function applyAutoDuration(sec) {
+      if (!Number.isFinite(sec) || sec <= 0) return;
+      const target = Math.max(4, Math.ceil(sec + 0.6));
+      let opt = durSel.querySelector('option[data-auto-voice="1"]');
+      if (!opt) {
+        opt = document.createElement('option');
+        opt.dataset.autoVoice = '1';
+        durSel.appendChild(opt);
+      }
+      opt.value = String(target);
+      opt.textContent = `${target} វិនាទី (Match AI Voice · ${sec.toFixed(1)}s)`;
+      durSel.value = String(target);
+    }
+
+    genVoiceBtn.addEventListener('click', async () => {
+      if (!ttsAvailable) {
+        statusBox.textContent = '⚠ សូមបើកតាម server.py / start_studio.bat ដើម្បីប្រើ VoxCPM2!';
+        return;
+      }
+      const script = (ttsText.value || '').trim() || buildScriptFromInputs();
+      if (!script) {
+        statusBox.textContent = '⚠ សូមវាយអត្ថបទសម្រាប់អានសំឡេងជាមុនសិន!';
+        return;
+      }
+      ttsText.value = script;
+      stopAnim();
+      genVoiceBtn.disabled = true;
+      const oldLabel = genVoiceBtn.textContent;
+      genVoiceBtn.textContent = '⏳ កំពុង Gen...';
+      statusBox.textContent = '🎙 កំពុងបង្កើតសំឡេងខ្មែរដោយ VoxCPM2... (ប្រហែល 10–40 វិនាទី)';
+      ttsMeta.textContent = 'កំពុងដំណើរការ llama-tts.exe លើកុំព្យូទ័របង... កុំបិទទំព័រ!';
+
+      try {
+        const res = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: script, voice: voiceSel.value })
+        });
+        if (!res.ok) {
+          let errMsg = 'HTTP ' + res.status;
+          try {
+            const j = await res.json();
+            if (j.error) errMsg = j.error;
+          } catch (_) {}
+          throw new Error(errMsg);
+        }
+        const durHeader = parseFloat(res.headers.get('X-Audio-Duration') || '0');
+        const blob = await res.blob();
+        if (generatedAudioUrl) URL.revokeObjectURL(generatedAudioUrl);
+        generatedAudioUrl = URL.createObjectURL(blob);
+        audioFileUrl = generatedAudioUrl;
+        ttsPlayer.src = generatedAudioUrl;
+        ttsPlayer.muted = false;
+        ttsPlayer.volume = 1.0;
+        ttsPlayer.style.display = 'block';
+        ttsDownload.href = generatedAudioUrl;
+        ttsDownload.style.display = 'inline-flex';
+
+        let finalDur = durHeader;
+        if (!Number.isFinite(finalDur) || finalDur <= 0) {
+          finalDur = await new Promise((resolve) => {
+            ttsPlayer.onloadedmetadata = () => resolve(ttsPlayer.duration || 0);
+            setTimeout(() => resolve(0), 2000);
+          });
+        }
+        if (finalDur > 0) applyAutoDuration(finalDur);
+
+        const sizeMb = (blob.size / 1024 / 1024).toFixed(2);
+        ttsMeta.innerHTML = `✅ រួចរាល់! សំឡេង <b>${finalDur ? finalDur.toFixed(1) + 's' : 'WAV'}</b> (${sizeMb} MB) — ភ្ជាប់ចូលវីដេអូរួចហើយ!`;
+        statusBox.innerHTML = '✅ Gen Voice ជោគជ័យ! ចុច <b>Play</b> ដើម្បីស្ដាប់ ឬ <b>Export Video</b>!';
+      } catch (err) {
+        const msg = err && err.message ? err.message : String(err);
+        ttsMeta.textContent = '❌ បរាជ័យ៖ ' + msg;
+        statusBox.textContent = '❌ Gen Voice បរាជ័យ៖ ' + msg;
+      } finally {
+        genVoiceBtn.textContent = oldLabel;
+        genVoiceBtn.disabled = !ttsAvailable;
+      }
+    });
+
+    function syncSize() {
+      if (formatSel.value === '16:9') {
+        canvas.width = 1280; canvas.height = 720;
+      } else {
+        canvas.width = 720; canvas.height = 1280;
+      }
+      drawFrame(2.2);
+    }
+    formatSel.addEventListener('change', syncSize);
+    [badgeInput, headlineInput, bulletsInput, ctaInput, durSel].forEach(el => {
+      el.addEventListener('input', () => { if (!rafId) drawFrame(2.2); });
+    });
+
+    function easeOutBack(x) {
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+    function roundRect(x, y, w, h, r) {
+      r = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapText(text, maxWidth, font) {
+      ctx.font = font;
+      const lines = [];
+      const rawWords = text.split(' ');
+      let line = '';
+      for (let i = 0; i < rawWords.length; i++) {
+        const test = line ? line + ' ' + rawWords[i] : rawWords[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = rawWords[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawFrame(t) {
+      const W = canvas.width, H = canvas.height;
+      const isWide = W > H;
+      const dur = Number(durSel.value) || 8;
+      const th = THEMES[currentTheme];
+
+      // Background gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, th.bg1);
+      bgGrad.addColorStop(1, th.bg2);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Moving glowing orbs
+      const ox = W * 0.25 + Math.sin(t * 0.7) * 50;
+      const oy = H * 0.22 + Math.cos(t * 0.5) * 40;
+      const orb1 = ctx.createRadialGradient(ox, oy, 10, ox, oy, isWide ? 360 : 320);
+      orb1.addColorStop(0, th.accent + '44');
+      orb1.addColorStop(1, 'transparent');
+      ctx.fillStyle = orb1;
+      ctx.fillRect(0, 0, W, H);
+
+      const ox2 = W * 0.8 + Math.cos(t * 0.6) * 45;
+      const oy2 = H * 0.8 + Math.sin(t * 0.8) * 35;
+      const orb2 = ctx.createRadialGradient(ox2, oy2, 10, ox2, oy2, isWide ? 340 : 300);
+      orb2.addColorStop(0, th.accent2 + '33');
+      orb2.addColorStop(1, 'transparent');
+      ctx.fillStyle = orb2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle animated grid
+      const step = isWide ? 52 : 48;
+      const shift = (t * 14) % step;
+      ctx.strokeStyle = th.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = -step; x < W + step; x += step) {
+        ctx.moveTo(x + shift, 0); ctx.lineTo(x + shift, H);
+      }
+      for (let y = -step; y < H + step; y += step) {
+        ctx.moveTo(0, y + shift); ctx.lineTo(W, y + shift);
+      }
+      ctx.stroke();
+
+      const padX = isWide ? 84 : 58;
+      const maxW = W - padX * 2;
+      let cursorY = isWide ? 88 : 138;
+
+      // Top Brand + Optional Logo
+      const pTop = easeOutCubic(clamp(t / 0.45, 0, 1));
+      ctx.save();
+      ctx.globalAlpha = pTop;
+      let brandX = padX;
+      if (logoImg) {
+        const s = isWide ? 58 : 66;
+        ctx.save();
+        roundRect(brandX, cursorY - 6, s, s, 14);
+        ctx.clip();
+        ctx.drawImage(logoImg, brandX, cursorY - 6, s, s);
+        ctx.restore();
+        ctx.strokeStyle = th.accent;
+        ctx.lineWidth = 2.5;
+        roundRect(brandX, cursorY - 6, s, s, 14);
+        ctx.stroke();
+        brandX += s + 18;
+      }
+
+      // Badge pill
+      const badgeTxt = (badgeInput.value || 'KHMER AI').trim();
+      ctx.font = `800 ${isWide ? 22 : 24}px "Inter", "Noto Sans Khmer", sans-serif`;
+      const bw = Math.min(maxW - (brandX - padX), ctx.measureText(badgeTxt).width + 44);
+      const bh = isWide ? 44 : 50;
+      roundRect(brandX, cursorY, bw, bh, 99);
+      ctx.fillStyle = th.accent + '28';
+      ctx.fill();
+      ctx.strokeStyle = th.accent;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.fillStyle = th.accent2;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badgeTxt, brandX + 22, cursorY + bh / 2 + 1, bw - 40);
+      ctx.restore();
+
+      cursorY += isWide ? 86 : 112;
+
+      // Headline
+      const pHead = easeOutBack(clamp((t - 0.1) / 0.6, 0, 1));
+      const headSize = isWide ? 54 : 50;
+      const headFont = `800 ${headSize}px "Noto Sans Khmer", "Inter", sans-serif`;
+      const headLines = wrapText(headlineInput.value || '', maxW, headFont);
+      ctx.save();
+      ctx.globalAlpha = clamp((t - 0.05) / 0.35, 0, 1);
+      ctx.translate(0, (1 - pHead) * 26);
+      ctx.font = headFont;
+      ctx.fillStyle = th.text;
+      ctx.textBaseline = 'top';
+      headLines.slice(0, 3).forEach((ln, idx) => {
+        ctx.fillText(ln, padX, cursorY + idx * (headSize * 1.38));
+      });
+      ctx.restore();
+
+      cursorY += Math.min(3, headLines.length) * (headSize * 1.38) + (isWide ? 26 : 38);
+
+      // Divider glow bar
+      const pBar = easeOutCubic(clamp((t - 0.35) / 0.5, 0, 1));
+      const divGrad = ctx.createLinearGradient(padX, cursorY, padX + 220, cursorY);
+      divGrad.addColorStop(0, th.accent);
+      divGrad.addColorStop(1, th.accent2);
+      ctx.fillStyle = divGrad;
+      roundRect(padX, cursorY, 220 * pBar, 6, 99);
+      ctx.fill();
+      cursorY += isWide ? 36 : 52;
+
+      // Bullet Cards (staggered, auto-height so text never gets clipped)
+      const bullets = (bulletsInput.value || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4);
+      const baseCardH = isWide ? 74 : 110;
+      const cardGap = isWide ? 16 : 22;
+      const footerReserve = (ctaInput.value || '').trim() ? (isWide ? 136 : 220) : (isWide ? 48 : 80);
+      const maxBottomY = H - footerReserve;
+      const bFontSize = isWide ? 26 : 28;
+      const bLineH = isWide ? 36 : 42;
+      const bPadY = isWide ? 18 : 26;
+      const bf = `700 ${bFontSize}px "Noto Sans Khmer", "Inter", sans-serif`;
+
+      bullets.forEach((b, i) => {
+        const startT = 0.55 + i * 0.45;
+        const p = easeOutCubic(clamp((t - startT) / 0.5, 0, 1));
+        if (p <= 0) return;
+
+        let bLines = wrapText(b, maxW - 96, bf);
+        const availH = Math.max(baseCardH, maxBottomY - cursorY);
+        const maxLines = Math.max(1, Math.floor((availH - bPadY * 2) / bLineH));
+        if (bLines.length > maxLines) {
+          bLines = bLines.slice(0, maxLines);
+        }
+        const cardH = Math.max(baseCardH, bLines.length * bLineH + bPadY * 2);
+
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.translate((1 - p) * -36, 0);
+        roundRect(padX, cursorY, maxW, cardH, 18);
+        ctx.fillStyle = th.card;
+        ctx.fill();
+        ctx.strokeStyle = i === 0 ? th.accent2 + 'aa' : th.accent + '66';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Number pill
+        const nx = padX + 18, ny = cursorY + (cardH - 42) / 2;
+        roundRect(nx, ny, 42, 42, 12);
+        ctx.fillStyle = (i % 2 === 0 ? th.accent : th.accent2) + '30';
+        ctx.fill();
+        ctx.strokeStyle = i % 2 === 0 ? th.accent : th.accent2;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.font = '800 22px "Inter", sans-serif';
+        ctx.fillStyle = i % 2 === 0 ? th.accent : th.accent2;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(i + 1), nx + 21, ny + 22);
+
+        // Text (render all wrapped lines centered vertically)
+        ctx.font = bf;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = th.text;
+        const totalTextH = (bLines.length - 1) * bLineH;
+        const firstY = cursorY + cardH / 2 - totalTextH / 2 + 1;
+        bLines.forEach((ln, idx) => {
+          ctx.fillText(ln, nx + 58, firstY + idx * bLineH);
+        });
+        ctx.restore();
+        cursorY += cardH + cardGap;
+      });
+
+      // Footer CTA Pill
+      const ctaTxt = (ctaInput.value || '').trim();
+      if (ctaTxt) {
+        const pCta = easeOutBack(clamp((t - 1.5) / 0.55, 0, 1));
+        const fh = isWide ? 60 : 76;
+        const fy = H - fh - (isWide ? 56 : 120);
+        ctx.save();
+        ctx.globalAlpha = clamp((t - 1.4) / 0.4, 0, 1);
+        ctx.translate(0, (1 - pCta) * 20);
+        roundRect(padX, fy, maxW, fh, 18);
+        ctx.fillStyle = th.accent2 + '24';
+        ctx.fill();
+        ctx.strokeStyle = th.accent2;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.font = `800 ${isWide ? 25 : 28}px "Noto Sans Khmer", "Inter", sans-serif`;
+        ctx.fillStyle = th.accent2;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ctaTxt, W / 2, fy + fh / 2 + 1, maxW - 40);
+        ctx.restore();
+      }
+
+      // Bottom Progress Bar
+      const prog = clamp(t / dur, 0, 1);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(0, H - 10, W, 10);
+      const pGrad = ctx.createLinearGradient(0, 0, W, 0);
+      pGrad.addColorStop(0, th.accent);
+      pGrad.addColorStop(1, th.accent2);
+      ctx.fillStyle = pGrad;
+      ctx.fillRect(0, H - 10, W * prog, 10);
+    }
+
+    function stopAnim() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (previewAudioEl) {
+        try { previewAudioEl.pause(); previewAudioEl.currentTime = 0; } catch (_) {}
+        previewAudioEl = null;
+      }
+      isRecording = false;
+      playBtn.disabled = false;
+      exportBtn.disabled = false;
+      progBar.style.display = 'none';
+    }
+
+    playBtn.addEventListener('click', () => {
+      stopAnim();
+      const dur = Number(durSel.value) || 8;
+      animStart = performance.now();
+      if (audioFileUrl) {
+        try { ttsPlayer.pause(); ttsPlayer.currentTime = 0; } catch (_) {}
+        previewAudioEl = new Audio(audioFileUrl);
+        previewAudioEl.muted = false;
+        previewAudioEl.volume = 1.0;
+        previewAudioEl.play().catch(() => {});
+      }
+      statusBox.textContent = '▶ កំពុងលេង Preview...';
+      function tick(now) {
+        const elapsed = (now - animStart) / 1000;
+        drawFrame(elapsed);
+        if (elapsed < dur) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          if (previewAudioEl) {
+            try { previewAudioEl.pause(); previewAudioEl.currentTime = 0; } catch (_) {}
+            previewAudioEl = null;
+          }
+          rafId = null;
+          statusBox.textContent = '✅ Preview ចប់! ចុច Export Video ដើម្បីទាញយក។';
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    });
+
+    stopBtn.addEventListener('click', () => {
+      stopAnim();
+      drawFrame(2.2);
+      statusBox.textContent = '⏹ បានឈប់ Preview។';
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      stopAnim();
+      badgeInput.value = '';
+      headlineInput.value = '';
+      bulletsInput.value = '';
+      ctaInput.value = '';
+      ttsText.value = '';
+      logoImg = null;
+      logoInput.value = '';
+      audioInput.value = '';
+      if (generatedAudioUrl) { URL.revokeObjectURL(generatedAudioUrl); generatedAudioUrl = null; }
+      audioFileUrl = null;
+      ttsPlayer.pause();
+      ttsPlayer.removeAttribute('src');
+      ttsPlayer.style.display = 'none';
+      ttsDownload.style.display = 'none';
+      ttsDownload.removeAttribute('href');
+      const autoOpt = durSel.querySelector('option[data-auto-voice="1"]');
+      if (autoOpt) autoOpt.remove();
+      durSel.value = '8';
+      drawFrame(2.2);
+      badgeInput.focus();
+      statusBox.textContent = '🧹 បានសម្អាតរួចរាល់ — វាយអត្ថបទវីដេអូថ្មីរបស់បងបាន!';
+    });
+
+    exportBtn.addEventListener('click', async () => {
+      stopAnim();
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        statusBox.textContent = '❌ Browser នេះមិនទាន់គាំទ្រ Export Video ទេ (សាកប្រើ Chrome / Edge)!';
+        return;
+      }
+
+      const dur = Number(durSel.value) || 8;
+      const mimeTypes = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+      const mimeType = mimeTypes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+
+      const stream = canvas.captureStream(30);
+      let audioEl = null;
+      let audioCtx = null;
+
+      if (audioFileUrl) {
+        try {
+          audioEl = new Audio(audioFileUrl);
+          audioEl.crossOrigin = 'anonymous';
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') {
+            await audioCtx.resume().catch(() => {});
+          }
+          const src = audioCtx.createMediaElementSource(audioEl);
+          const dest = audioCtx.createMediaStreamDestination();
+          src.connect(dest);
+          src.connect(audioCtx.destination);
+          dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+          await audioEl.play().catch(() => {});
+        } catch (err) {
+          console.warn('Audio mix skipped:', err);
+        }
+      }
+
+      const chunks = [];
+      let recorder;
+      try {
+        recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 4000000 } : undefined);
+      } catch (e) {
+        recorder = new MediaRecorder(stream);
+      }
+
+      recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+      recorder.onstop = () => {
+        if (audioEl) { audioEl.pause(); audioEl = null; }
+        if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
+        const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `khmer-2d-video-${Date.now()}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        stopAnim();
+        statusBox.innerHTML = `✅ Export ជោគជ័យ! (<b>.${ext}</b> · ${(blob.size / 1024 / 1024).toFixed(2)} MB)`;
+      };
+
+      isRecording = true;
+      playBtn.disabled = true;
+      exportBtn.disabled = true;
+      progBar.style.display = 'block';
+      progFill.style.width = '0%';
+      statusBox.textContent = `⏳ កំពុង Render វីដេអូ (${dur}s)... កុំបិទទំព័រនេះ!`;
+
+      animStart = performance.now();
+      recorder.start(250);
+
+      function recordTick(now) {
+        if (!isRecording) return;
+        const elapsed = (now - animStart) / 1000;
+        drawFrame(elapsed);
+        const pct = Math.min(100, (elapsed / dur) * 100);
+        progFill.style.width = pct.toFixed(1) + '%';
+        if (elapsed < dur) {
+          rafId = requestAnimationFrame(recordTick);
+        } else {
+          recorder.stop();
+        }
+      }
+      rafId = requestAnimationFrame(recordTick);
+    });
+
+    // Wait for fonts then paint initial frame
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => drawFrame(2.2));
+    } else {
+      drawFrame(2.2);
+    }
+  </script>
+</body>
+</html>
